@@ -1,0 +1,690 @@
+@charset "utf-8";
+
+/*----------------------- VARIABLES -----------------------*/
+
+:root {
+	--rosa: #d97bbd;
+	--lado: 5.7vw;
+
+	--menu: 34px;
+	--nombre: 80px;
+	--intro: 22px;
+	--titulo: 57px;
+	--subtitulo: 20px;
+	--texto: 18px;
+	--figcaption: 20px;
+}
+
+/*----------------------- GENERAL -----------------------*/
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	overflow-x: clip;
+	color: #000;
+	font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+	font-weight: 300;
+}
+
+b {
+	font-weight: 600;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:hover {
+	color: gray;
+	text-decoration: underline;
+}
+
+img,
+video {
+	display: block;
+	width: 100%;
+	height: auto;
+	-webkit-user-drag: none;
+}
+
+h1,
+h2 {
+	font-family: "Questrial", "Inter", Arial, sans-serif;
+	font-weight: 400;
+}
+
+h2 {
+	font-size: var(--titulo);
+	line-height: 1.1;
+	text-transform: uppercase;
+	word-spacing: 0.25em;
+}
+
+h2 + p {
+	margin-top: 0.4em;
+	font-size: var(--subtitulo);
+	line-height: 1.5;
+}
+
+/*----------------------- MENÚ -----------------------*/
+
+.navbar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	justify-content: flex-end;
+	gap: 3vw;
+	padding: 1.55rem 3.5vw 1.7rem;
+	background: #fff;
+	transition: transform 0.25s;
+}
+
+.navbar.oculto {
+	transform: translateY(-100%);
+}
+
+.navbar a {
+	color: var(--rosa);
+	font-family: "Oswald", "Arial Narrow", sans-serif;
+	font-weight: 500;
+	font-size: var(--menu);
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.navbar a:hover {
+	color: #b0539a;
+	text-decoration: none;
+}
+
+/*----------------------- INICIO Y CONTACTO -----------------------*/
+
+#inicio,
+#contact {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+#contact h2 {
+	font-size: 88px;
+}
+
+#contact p {
+	font-size: 36px;
+}
+
+#inicio::before,
+#contact::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: url("media/imagenes/estrella.webp") no-repeat left top / auto 107%;
+	pointer-events: none;
+}
+
+#contact::before {
+	background-position: left bottom;
+	transform: scaleX(-1);
+}
+
+#inicio {
+	height: 90vh;
+	max-height: 62vw;
+	padding: 0 var(--lado) 10vw;
+	text-align: right;
+}
+
+.intro {
+	width: 50rem;
+	margin-left: auto;
+}
+
+.intro h1 {
+	font-size: var(--nombre);
+	line-height: 1;
+}
+
+.intro p {
+	margin-top: 1rem;
+	font-size: var(--intro);
+	line-height: 1.3;
+	text-wrap: pretty;
+}
+
+.intro .datos {
+	margin-top: 3.5vw;
+	font-size: var(--texto);
+}
+
+.datos span {
+	display: block;
+}
+
+#contact {
+	min-height: 47vw;
+	padding: 0 var(--lado) 5vw;
+}
+
+/*----------------------- WORK -----------------------*/
+
+#work {
+	padding-bottom: 4rem;
+}
+
+.portada {
+	padding: 12vw var(--lado) 6vw;
+	background: #000;
+	color: #fff;
+}
+
+.trabajo {
+	padding: 2.5vw var(--lado) 7.5vw;
+}
+
+.negro {
+	padding: 6.5vw var(--lado) 9vw;
+	background: #000;
+	color: #fff;
+}
+
+hr {
+	margin: 5vw 6vw;
+	border: 0;
+	border-top: 1px solid;
+}
+
+figcaption {
+	margin-top: 0.9rem;
+	font-size: var(--figcaption);
+	line-height: 1.4;
+	text-wrap: pretty;
+}
+
+figcaption a {
+	text-decoration: underline;
+}
+
+/*----------------------- GALERÍAS -----------------------*/
+
+.galeria {
+	display: grid;
+	align-items: start;
+	gap: 2.7vw;
+}
+
+.galeria + .galeria {
+	margin-top: 7.5vw;
+}
+
+.central figcaption {
+	text-align: right;
+}
+
+/* DELOSANTOS */
+.pedreria {
+	grid-template-columns: 47fr 37fr 34fr;
+}
+
+.saco {
+	grid-template-columns: 52fr 73fr;
+	gap: 2.1vw;
+}
+
+.saco figure:last-child {
+	display: grid;
+	grid-template-columns: 36fr 33fr;
+	gap: 2.1vw;
+}
+
+.saco figcaption {
+	margin-top: 0;
+}
+
+/* Fashion Designer */
+.proyecto {
+	display: flex;
+	gap: 1.6vw;
+	margin-inline: 6vw;
+}
+
+.proyecto > * {
+	flex: 6;
+}
+
+.proyecto > .central {
+	flex: 10;
+}
+
+.proyecto > :last-child {
+	flex: 7;
+}
+
+/* Corsé */
+.corse figure:first-child {
+	margin-top: 5vw;
+}
+
+.corse video {
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+}
+
+.corse .central img {
+	width: 150%;
+	margin: -2.8% 0 0 -32%;
+}
+
+.falda {
+	margin-top: 3vw;
+}
+
+.corse figure:not(.central) {
+	position: relative;
+	z-index: 1;
+}
+
+/* Teñido */
+.proceso {
+	margin-top: 6vw;
+}
+
+.urdimbre {
+	display: flex;
+	gap: 4%;
+}
+
+.urdimbre figcaption {
+	flex: 1;
+	margin-top: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	text-align: right;
+}
+
+.urdimbre img {
+	width: 48%;
+	aspect-ratio: 9 / 8;
+	object-fit: cover;
+}
+
+.plisado {
+	width: 80%;
+	margin: 0.8rem 0 0 auto;
+}
+
+.vestido {
+	position: relative;
+	margin-top: 15vw;
+}
+
+.vestido img {
+	width: 72%;
+}
+
+.vestido figcaption {
+	position: absolute;
+	bottom: 88%;
+	left: 57%;
+	width: 42%;
+	min-width: 6rem;
+}
+
+/* Yma Sumac */
+.yma > :last-child {
+	flex: 6;
+}
+
+.investigacion {
+	margin-top: 7vw;
+}
+
+.crochet {
+	position: relative;
+	margin-top: 4.5vw;
+}
+
+.crochet figcaption {
+	position: absolute;
+	top: 65.5%;
+	width: 46%;
+	min-width: 4.4rem;
+	margin-top: 0;
+}
+
+/*----------------------- SWATCHES -----------------------*/
+
+.swatches {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+}
+
+.muestras {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 4rem 2rem;
+	width: 67%;
+}
+
+/* Body horror */
+.body-horror {
+	align-items: end;
+}
+
+.body-horror figure {
+	display: contents;
+}
+
+.body-horror figcaption {
+	align-self: start;
+	max-width: 9em;
+	text-align: justify;
+}
+
+.body-horror figure:last-child figcaption {
+	align-self: end;
+	margin-bottom: 0.9rem;
+}
+
+.conos {
+	transform: scale(1.3);
+	transform-origin: 26% 80%;
+}
+
+/* Denim Lab */
+.denim figcaption {
+	margin: 0 0 0.5rem;
+	white-space: nowrap;
+}
+
+.denim img {
+	aspect-ratio: 3 / 4;
+	object-fit: contain;
+	object-position: left;
+}
+
+/*----------------------- FIGURINES Y SKETCHES -----------------------*/
+
+.figurines,
+.sketches {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+}
+
+.figurines img {
+	width: 39%;
+}
+
+.figurines .moodboard {
+	width: 28.5%;
+	margin-right: 3%;
+}
+
+.figurines img:last-child {
+	width: 39.5%;
+	margin-left: -10%;
+}
+
+.figurines + header {
+	width: max-content;
+	margin: 1.5vw 0 0 auto;
+	text-align: right;
+}
+
+.hoja header {
+	height: 0;
+}
+
+.sketches {
+	padding-inline: 6vw;
+}
+
+.sketches img:first-child {
+	width: 58%;
+}
+
+.sketches img:last-child {
+	width: 41%;
+	margin-top: 2.7vw;
+}
+
+/*----------------------- VENTANAS MÁS CHICAS -----------------------*/
+
+@media (max-width: 1399px) {
+	:root {
+		--menu: 20px;
+		--nombre: 48px;
+		--intro: 17px;
+		--titulo: 34px;
+		--texto: 14px;
+		--figcaption: 16px;
+	}
+
+	.intro {
+		width: 30rem;
+	}
+
+	#contact h2 {
+		font-size: 56px;
+	}
+
+	#contact p {
+		font-size: 24px;
+	}
+}
+
+/*----------------------- CELULAR -----------------------*/
+
+@media (max-width: 720px) {
+	:root {
+		--lado: 1.25rem;
+		--menu: 22px;
+		--nombre: 46px;
+		--intro: 17px;
+		--titulo: 32px;
+		--subtitulo: 17px;
+		--figcaption: 15px;
+	}
+
+	.navbar {
+		gap: 1.5rem;
+		padding: 1.2rem var(--lado) 1.3rem;
+	}
+
+	/* Inicio y contacto */
+	#inicio::before,
+	#contact::before {
+		background-size: auto 24rem;
+	}
+
+	#contact::before {
+		background-position: left bottom 8rem;
+	}
+
+	#inicio {
+		height: auto;
+		max-height: none;
+		min-height: 80vh;
+		padding: 11rem var(--lado) 3rem 26.7vw;
+	}
+
+	.intro {
+		width: auto;
+	}
+
+	.intro .datos {
+		margin-top: 3rem;
+	}
+
+	#contact {
+		min-height: 32rem;
+		padding-bottom: 3rem;
+	}
+
+	#contact h2 {
+		font-size: 52px;
+	}
+
+	/* Espacios */
+	#work {
+		overflow-x: clip;
+	}
+
+	.portada {
+		padding-block: 7rem 3rem;
+	}
+
+	.trabajo {
+		padding-block: 1.25rem 4rem;
+	}
+
+	.negro {
+		padding-block: 4rem 5rem;
+	}
+
+	hr {
+		margin: 3.5rem 0;
+	}
+
+	/* Galerías */
+	.galeria {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem 1rem;
+		margin-inline: 0;
+	}
+
+	.galeria + .galeria {
+		margin-top: 3.5rem;
+	}
+
+	.central,
+	.pedreria figure:first-child,
+	.saco figure {
+		grid-column: span 2;
+	}
+
+	.central {
+		order: -1;
+	}
+
+	.saco figure:last-child {
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+
+	.galeria figure,
+	.proceso {
+		margin-top: 0;
+	}
+
+	.urdimbre {
+		flex-direction: column-reverse;
+	}
+
+	.urdimbre figcaption {
+		margin: 0.9rem 0 1.5rem;
+		text-align: left;
+	}
+
+	.urdimbre img,
+	.plisado,
+	.vestido img {
+		width: 100%;
+	}
+
+	.vestido figcaption {
+		position: static;
+		width: auto;
+	}
+
+	/* Swatches */
+	.swatches {
+		display: block;
+	}
+
+	.muestras {
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem 1rem;
+		width: 100%;
+		margin-top: 2rem;
+	}
+
+	.body-horror {
+		align-items: start;
+	}
+
+	.body-horror figure {
+		display: block;
+	}
+
+	.body-horror figcaption {
+		max-width: none;
+		text-align: left;
+	}
+
+	.body-horror figure:last-child {
+		grid-column: span 2;
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		align-items: end;
+		column-gap: 0.5rem;
+	}
+
+	.body-horror figure:last-child figcaption {
+		grid-column: span 3;
+		margin-bottom: 0;
+	}
+
+	.conos {
+		transform: scale(1.12);
+	}
+
+	/* Figurines y sketches */
+	article:has(.figurines) {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.figurines + header {
+		margin: 0 0 2rem;
+		text-align: left;
+	}
+
+	.hoja header {
+		height: auto;
+		margin-bottom: 2rem;
+	}
+
+	.figurines,
+	.sketches {
+		flex-direction: column;
+		gap: 2rem;
+		padding: 0;
+	}
+
+	.figurines img,
+	.figurines .moodboard,
+	.figurines img:last-child,
+	.sketches img:first-child,
+	.sketches img:last-child {
+		width: 100%;
+		margin: 0;
+	}
+}
