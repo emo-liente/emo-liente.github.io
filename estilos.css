@@ -11,7 +11,7 @@
 	--descripcion: 1.25rem;
 	--titulo: 3.5625rem;
 	--subtitulo: 1.25rem;
-	--figcaption: 1.1rem;
+	--figcaption: 0.9375rem;
 }
 
 /*----------------------- GENERAL -----------------------*/
@@ -43,6 +43,10 @@ a {
 a:hover {
 	color: gray;
 	text-decoration: underline;
+}
+
+b {
+	font-weight: 600;
 }
 
 img,
@@ -155,6 +159,19 @@ h2 + p {
 	text-align-last: right; /* la última línea termina a la derecha */
 }
 
+/* Tools y Skills */
+.datos {
+	margin-top: 2vw;
+}
+
+.intro .datos p {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	column-gap: 0.6em;
+	margin-top: 0;
+}
+
 #contact {
 	display: flex;
 	flex-direction: column;
@@ -177,6 +194,12 @@ h2 + p {
 #contact p {
 	margin-top: 1rem;
 	line-height: 1.6;
+}
+
+/* Un clic selecciona el mail completo, para copiarlo */
+.mail {
+	-webkit-user-select: all;
+	user-select: all;
 }
 
 /* Íconos de correo e Instagram */
@@ -270,7 +293,7 @@ figcaption {
 	margin: 0 0 0 -1.2vw;
 }
 
-/* Fashion Designer */
+/* Independiente */
 .proyecto {
 	display: flex;
 	gap: 1.6vw;
@@ -443,8 +466,8 @@ figcaption {
 }
 
 .figurines .moodboard {
-	width: 28.5%;
-	margin-right: 3%;
+	width: 29%; /* sin la etiqueta de abajo, casi tan alto como los figurines */
+	margin: 0.5% 2.5% 0 0;
 }
 
 .figurines img:last-child {
@@ -499,7 +522,7 @@ figcaption {
 		--descripcion: 15px;
 		--titulo: 32px;
 		--subtitulo: 15px;
-		--figcaption: 14px;
+		--figcaption: 13px;
 	}
 
 	.navbar {
@@ -516,30 +539,34 @@ figcaption {
 	#inicio {
 		--estrella: min(26rem, 97vw);
 		--altura: max(29vh, 11rem); /* a qué altura va la punta derecha de la estrella */
-		--punta: calc(var(--altura) + var(--estrella) * 0.508 + 0.3rem);
+		--punta: calc(var(--altura) + var(--estrella) * 0.508 + 3.3rem); /* Tools y Skills van justo debajo de la estrella */
 		--alto: max(80vh, var(--punta) + 4rem);
 	}
 
 	#inicio::before {
-		z-index: -1;
 		top: calc(var(--altura) - var(--estrella) * 0.41 + 0.3rem);
-		opacity: 0.55; /* más clara para que se lean los textos */
-		background-image: url("media/imagenes/estrella-celular.webp"); /* intensa arriba, clara abajo */
 		transform: none;
 	}
 
 	.intro {
-		width: 100%;
-	}
-
-	.intro h1 {
-		margin-left: calc(38vw - var(--lado)); /* para que quede en dos líneas, al lado de la estrella */
+		width: auto;
+		margin-left: calc(29vw - var(--lado)); /* para que los textos no toquen la estrella */
 	}
 
 	.intro p {
 		margin-top: 0.7rem;
 		letter-spacing: -0.02em;
 		hyphens: auto; /* corta palabras con guion para no dejar huecos */
+	}
+
+	.datos {
+		margin: 1rem 0 0 calc(var(--lado) - 29vw); /* todo el ancho, para que cada una quepa en una línea */
+	}
+
+	.intro .datos p {
+		column-gap: 0.7em;
+		margin-top: 0;
+		font-size: min(var(--descripcion), 3.8vw);
 	}
 
 	#contact {
@@ -681,11 +708,16 @@ figcaption {
 	}
 
 	.figurines img,
-	.figurines .moodboard,
 	.figurines img:last-child,
 	.sketches img:first-child,
 	.sketches img:last-child {
 		width: 100%;
+		margin: 0;
+	}
+
+	.figurines .moodboard {
+		align-self: center;
+		width: 87%;
 		margin: 0;
 	}
 }
