@@ -6,13 +6,12 @@
 	--rosa: #d97bbd;
 	--lado: 5.7vw;
 
-	--menu: 34px;
-	--nombre: 80px;
-	--intro: 22px;
-	--titulo: 57px;
-	--subtitulo: 20px;
-	--texto: 18px;
-	--figcaption: 20px;
+	--menu: 2.125rem;
+	--nombre: 5rem;
+	--descripcion: 1.25rem;
+	--titulo: 3.5625rem;
+	--subtitulo: 1.25rem;
+	--figcaption: 1.1rem;
 }
 
 /*----------------------- GENERAL -----------------------*/
@@ -23,7 +22,9 @@
 	box-sizing: border-box;
 }
 
+/* Tamaño general de la página en computadora: 100% es el original */
 html {
+	font-size: 80%;
 	scroll-behavior: smooth;
 }
 
@@ -32,10 +33,6 @@ body {
 	color: #000;
 	font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
 	font-weight: 300;
-}
-
-b {
-	font-weight: 600;
 }
 
 a {
@@ -64,15 +61,14 @@ h2 {
 
 h2 {
 	font-size: var(--titulo);
-	line-height: 1.1;
+	line-height: 1;
 	text-transform: uppercase;
 	word-spacing: 0.25em;
 }
 
 h2 + p {
-	margin-top: 0.4em;
 	font-size: var(--subtitulo);
-	line-height: 1.5;
+	line-height: 1.15;
 }
 
 /*----------------------- MENÚ -----------------------*/
@@ -112,44 +108,37 @@ h2 + p {
 #inicio,
 #contact {
 	position: relative;
-	isolation: isolate;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
 }
 
-#contact h2 {
-	font-size: 88px;
-}
-
-#contact p {
-	font-size: 36px;
-}
-
+/* La estrella */
 #inicio::before,
 #contact::before {
 	content: "";
 	position: absolute;
 	inset: 0;
-	z-index: -1;
-	background: url("media/imagenes/estrella.webp") no-repeat left top / auto 107%;
+	background: url("media/imagenes/estrella.webp") no-repeat left top / auto 100%;
 	pointer-events: none;
 }
 
-#contact::before {
-	background-position: left bottom;
-	transform: scaleX(-1);
-}
-
 #inicio {
-	height: 90vh;
-	max-height: 62vw;
-	padding: 0 var(--lado) 10vw;
+	--alto: min(90vh, 62vw);
+	--estrella: calc(var(--alto) * 1.07);
+	--punta: calc(var(--estrella) * 0.918 - 5.5rem); /* punta de abajo de la estrella: ahí terminan los textos */
+	display: flex;
+	align-items: flex-end;
+	height: var(--alto);
+	padding: 0 var(--lado) calc(var(--alto) - var(--punta));
 	text-align: right;
 }
 
+#inicio::before {
+	z-index: 11;
+	height: var(--estrella);
+	transform: translateY(-5.5rem);
+}
+
 .intro {
-	width: 50rem;
+	width: 54rem;
 	margin-left: auto;
 }
 
@@ -160,23 +149,46 @@ h2 + p {
 
 .intro p {
 	margin-top: 1rem;
-	font-size: var(--intro);
-	line-height: 1.3;
-	text-wrap: pretty;
-}
-
-.intro .datos {
-	margin-top: 3.5vw;
-	font-size: var(--texto);
-}
-
-.datos span {
-	display: block;
+	font-size: var(--descripcion);
+	line-height: 1.2;
+	text-align: justify;
+	text-align-last: right; /* la última línea termina a la derecha */
 }
 
 #contact {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
 	min-height: 47vw;
 	padding: 0 var(--lado) 5vw;
+}
+
+#contact::before {
+	z-index: -1;
+	background-position: left bottom;
+	background-size: auto 107%;
+	transform: scaleX(-1);
+}
+
+#contact h2 {
+	text-transform: none;
+}
+
+#contact p {
+	margin-top: 1rem;
+	line-height: 1.6;
+}
+
+/* Íconos de correo e Instagram */
+#contact svg {
+	width: 1.25em;
+	margin-right: 0.5em;
+	vertical-align: -0.25em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 /*----------------------- WORK -----------------------*/
@@ -185,10 +197,14 @@ h2 + p {
 	padding-bottom: 4rem;
 }
 
-.portada {
-	padding: 12vw var(--lado) 6vw;
+.portada,
+.negro {
 	background: #000;
 	color: #fff;
+}
+
+.portada {
+	padding: 9.4vw var(--lado) 4.5vw;
 }
 
 .trabajo {
@@ -197,25 +213,25 @@ h2 + p {
 
 .negro {
 	padding: 6.5vw var(--lado) 9vw;
-	background: #000;
-	color: #fff;
 }
 
 hr {
 	margin: 5vw 6vw;
 	border: 0;
-	border-top: 1px solid;
+	border-top: 0.5px solid;
+	color: #666;
+	opacity: 0.4;
+}
+
+.negro hr {
+	color: #fff;
 }
 
 figcaption {
-	margin-top: 0.9rem;
+	margin-top: 0.25rem;
 	font-size: var(--figcaption);
-	line-height: 1.4;
+	line-height: 1.2;
 	text-wrap: pretty;
-}
-
-figcaption a {
-	text-decoration: underline;
 }
 
 /*----------------------- GALERÍAS -----------------------*/
@@ -227,7 +243,7 @@ figcaption a {
 }
 
 .galeria + .galeria {
-	margin-top: 7.5vw;
+	margin-top: 2.7vw;
 }
 
 .central figcaption {
@@ -251,7 +267,7 @@ figcaption a {
 }
 
 .saco figcaption {
-	margin-top: 0;
+	margin: 0 0 0 -1.2vw;
 }
 
 /* Fashion Designer */
@@ -360,7 +376,7 @@ figcaption a {
 
 .crochet figcaption {
 	position: absolute;
-	top: 65.5%;
+	top: 64.5%;
 	width: 46%;
 	min-width: 4.4rem;
 	margin-top: 0;
@@ -377,8 +393,8 @@ figcaption a {
 .muestras {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 4rem 2rem;
-	width: 67%;
+	gap: 6vh 2rem;
+	width: min(67%, 105vh); /* 105vh: para que cada sección entre en una pantalla */
 }
 
 /* Body horror */
@@ -393,7 +409,7 @@ figcaption a {
 .body-horror figcaption {
 	align-self: start;
 	max-width: 9em;
-	text-align: justify;
+	margin-left: -1rem;
 }
 
 .body-horror figure:last-child figcaption {
@@ -407,11 +423,6 @@ figcaption a {
 }
 
 /* Denim Lab */
-.denim figcaption {
-	margin: 0 0 0.5rem;
-	white-space: nowrap;
-}
-
 .denim img {
 	aspect-ratio: 3 / 4;
 	object-fit: contain;
@@ -442,13 +453,8 @@ figcaption a {
 }
 
 .figurines + header {
-	width: max-content;
-	margin: 1.5vw 0 0 auto;
+	margin-top: -1.5vw;
 	text-align: right;
-}
-
-.hoja header {
-	height: 0;
 }
 
 .sketches {
@@ -461,45 +467,39 @@ figcaption a {
 
 .sketches img:last-child {
 	width: 41%;
-	margin-top: 2.7vw;
+	margin-top: -1vw;
 }
 
 /*----------------------- VENTANAS MÁS CHICAS -----------------------*/
 
-@media (max-width: 1399px) {
+@media (max-width: 1119px) {
 	:root {
-		--menu: 20px;
-		--nombre: 48px;
-		--intro: 17px;
-		--titulo: 34px;
-		--texto: 14px;
-		--figcaption: 16px;
+		--menu: 1.25rem;
+		--nombre: 3rem;
+		--descripcion: 1.0625rem;
+		--titulo: 2.125rem;
 	}
 
 	.intro {
-		width: 30rem;
-	}
-
-	#contact h2 {
-		font-size: 56px;
-	}
-
-	#contact p {
-		font-size: 24px;
+		width: 32.83125rem;
 	}
 }
 
 /*----------------------- CELULAR -----------------------*/
 
 @media (max-width: 720px) {
+	html {
+		font-size: 100%;
+	}
+
 	:root {
 		--lado: 1.25rem;
 		--menu: 22px;
-		--nombre: 46px;
-		--intro: 17px;
+		--nombre: min(46px, 11vw);
+		--descripcion: 15px;
 		--titulo: 32px;
-		--subtitulo: 17px;
-		--figcaption: 15px;
+		--subtitulo: 15px;
+		--figcaption: 14px;
 	}
 
 	.navbar {
@@ -508,37 +508,43 @@ figcaption a {
 	}
 
 	/* Inicio y contacto */
-	#inicio::before,
 	#contact::before {
+		background-position: left bottom 8rem;
 		background-size: auto 24rem;
 	}
 
-	#contact::before {
-		background-position: left bottom 8rem;
+	#inicio {
+		--estrella: min(26rem, 97vw);
+		--altura: max(29vh, 11rem); /* a qué altura va la punta derecha de la estrella */
+		--punta: calc(var(--altura) + var(--estrella) * 0.508 + 0.3rem);
+		--alto: max(80vh, var(--punta) + 4rem);
 	}
 
-	#inicio {
-		height: auto;
-		max-height: none;
-		min-height: 80vh;
-		padding: 11rem var(--lado) 3rem 26.7vw;
+	#inicio::before {
+		z-index: -1;
+		top: calc(var(--altura) - var(--estrella) * 0.41 + 0.3rem);
+		opacity: 0.55; /* más clara para que se lean los textos */
+		background-image: url("media/imagenes/estrella-celular.webp"); /* intensa arriba, clara abajo */
+		transform: none;
 	}
 
 	.intro {
-		width: auto;
+		width: 100%;
 	}
 
-	.intro .datos {
-		margin-top: 3rem;
+	.intro h1 {
+		margin-left: calc(38vw - var(--lado)); /* para que quede en dos líneas, al lado de la estrella */
+	}
+
+	.intro p {
+		margin-top: 0.7rem;
+		letter-spacing: -0.02em;
+		hyphens: auto; /* corta palabras con guion para no dejar huecos */
 	}
 
 	#contact {
 		min-height: 32rem;
 		padding-bottom: 3rem;
-	}
-
-	#contact h2 {
-		font-size: 52px;
 	}
 
 	/* Espacios */
@@ -547,7 +553,7 @@ figcaption a {
 	}
 
 	.portada {
-		padding-block: 7rem 3rem;
+		padding-block: 5.5rem 2.25rem;
 	}
 
 	.trabajo {
@@ -571,7 +577,7 @@ figcaption a {
 	}
 
 	.galeria + .galeria {
-		margin-top: 3.5rem;
+		margin-top: 2rem;
 	}
 
 	.central,
@@ -590,6 +596,7 @@ figcaption a {
 	}
 
 	.galeria figure,
+	.corse figure:first-child,
 	.proceso {
 		margin-top: 0;
 	}
@@ -599,7 +606,7 @@ figcaption a {
 	}
 
 	.urdimbre figcaption {
-		margin: 0.9rem 0 1.5rem;
+		margin: 0.25rem 0 1.5rem;
 		text-align: left;
 	}
 
@@ -636,7 +643,7 @@ figcaption a {
 
 	.body-horror figcaption {
 		max-width: none;
-		text-align: left;
+		margin-left: 0;
 	}
 
 	.body-horror figure:last-child {
@@ -663,19 +670,13 @@ figcaption a {
 	}
 
 	.figurines + header {
-		margin: 0 0 2rem;
+		margin-top: 0;
 		text-align: left;
-	}
-
-	.hoja header {
-		height: auto;
-		margin-bottom: 2rem;
 	}
 
 	.figurines,
 	.sketches {
 		flex-direction: column;
-		gap: 2rem;
 		padding: 0;
 	}
 
