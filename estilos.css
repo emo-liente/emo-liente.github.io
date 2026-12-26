@@ -336,6 +336,10 @@ figcaption {
 	z-index: 1;
 }
 
+.corse video + figcaption {
+	max-width: 58%; /* para que el texto no pase sobre el encaje */
+}
+
 /* Teñido */
 .proceso {
 	margin-top: 6vw;
@@ -565,7 +569,6 @@ figcaption {
 
 	.intro .datos p {
 		column-gap: 0.7em;
-		margin-top: 0;
 		font-size: min(var(--descripcion), 3.8vw);
 	}
 
@@ -626,6 +629,10 @@ figcaption {
 	.corse figure:first-child,
 	.proceso {
 		margin-top: 0;
+	}
+
+	.corse video + figcaption {
+		max-width: none;
 	}
 
 	.urdimbre {
@@ -718,6 +725,6 @@ figcaption {
 	.figurines .moodboard {
 		align-self: center;
 		width: 87%;
-		margin: 0;
+		margin: 2rem 0 0; /* el mismo espacio que en Swatches */
 	}
 }
