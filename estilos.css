@@ -22,7 +22,6 @@
 	box-sizing: border-box;
 }
 
-/* Tamaño general de la página en computadora: 100% es el original */
 html {
 	font-size: 80%;
 	scroll-behavior: smooth;
@@ -114,7 +113,6 @@ h2 + p {
 	position: relative;
 }
 
-/* La estrella */
 #inicio::before,
 #contact::before {
 	content: "";
@@ -127,7 +125,7 @@ h2 + p {
 #inicio {
 	--alto: min(90vh, 62vw);
 	--estrella: calc(var(--alto) * 1.07);
-	--punta: calc(var(--estrella) * 0.918 - 5.5rem); /* punta de abajo de la estrella: ahí terminan los textos */
+	--punta: calc(var(--estrella) * 0.918 - 5.5rem);
 	display: flex;
 	align-items: flex-end;
 	height: var(--alto);
@@ -156,10 +154,9 @@ h2 + p {
 	font-size: var(--descripcion);
 	line-height: 1.2;
 	text-align: justify;
-	text-align-last: right; /* la última línea termina a la derecha */
+	text-align-last: right;
 }
 
-/* Tools y Skills */
 .datos {
 	margin-top: 2vw;
 }
@@ -196,13 +193,11 @@ h2 + p {
 	line-height: 1.6;
 }
 
-/* Un clic selecciona el mail completo, para copiarlo */
 .mail {
 	-webkit-user-select: all;
 	user-select: all;
 }
 
-/* Íconos de correo e Instagram */
 #contact svg {
 	width: 1.25em;
 	margin-right: 0.5em;
@@ -273,7 +268,6 @@ figcaption {
 	text-align: right;
 }
 
-/* DELOSANTOS */
 .pedreria {
 	grid-template-columns: 47fr 37fr 34fr;
 }
@@ -293,7 +287,6 @@ figcaption {
 	margin: 0 0 0 -1.2vw;
 }
 
-/* Independiente */
 .proyecto {
 	display: flex;
 	gap: 1.6vw;
@@ -312,7 +305,6 @@ figcaption {
 	flex: 7;
 }
 
-/* Corsé */
 .corse figure:first-child {
 	margin-top: 5vw;
 }
@@ -337,10 +329,9 @@ figcaption {
 }
 
 .corse video + figcaption {
-	max-width: 58%; /* para que el texto no pase sobre el encaje */
+	max-width: 58%;
 }
 
-/* Teñido */
 .proceso {
 	margin-top: 6vw;
 }
@@ -387,7 +378,6 @@ figcaption {
 	min-width: 6rem;
 }
 
-/* Yma Sumac */
 .yma > :last-child {
 	flex: 6;
 }
@@ -421,10 +411,9 @@ figcaption {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
 	gap: 6vh 2rem;
-	width: min(67%, 105vh); /* 105vh: para que cada sección entre en una pantalla */
+	width: min(67%, 105vh);
 }
 
-/* Body horror */
 .body-horror {
 	align-items: end;
 }
@@ -449,7 +438,6 @@ figcaption {
 	transform-origin: 26% 80%;
 }
 
-/* Denim Lab */
 .denim img {
 	aspect-ratio: 3 / 4;
 	object-fit: contain;
@@ -470,7 +458,7 @@ figcaption {
 }
 
 .figurines .moodboard {
-	width: 29%; /* sin la etiqueta de abajo, casi tan alto como los figurines */
+	width: 29%;
 	margin: 0.5% 2.5% 0 0;
 }
 
@@ -534,7 +522,6 @@ figcaption {
 		padding: 1.2rem var(--lado) 1.3rem;
 	}
 
-	/* Inicio y contacto */
 	#contact::before {
 		background-position: left bottom 8rem;
 		background-size: auto 24rem;
@@ -542,9 +529,9 @@ figcaption {
 
 	#inicio {
 		--estrella: min(26rem, 97vw);
-		--altura: max(29vh, 11rem); /* a qué altura va la punta derecha de la estrella */
-		--punta: calc(var(--altura) + var(--estrella) * 0.508 + 3.3rem); /* Tools y Skills van justo debajo de la estrella */
-		--alto: max(80vh, var(--punta) + 4rem);
+		--altura: max(29vh, 11rem);
+		--punta: calc(var(--altura) + var(--estrella) * 0.508 + 5.5rem);
+		--alto: max(100vh - var(--menu) - 2.5rem, var(--punta) + 4rem);
 	}
 
 	#inicio::before {
@@ -554,17 +541,17 @@ figcaption {
 
 	.intro {
 		width: auto;
-		margin-left: calc(29vw - var(--lado)); /* para que los textos no toquen la estrella */
+		margin-left: calc(29vw - var(--lado));
 	}
 
 	.intro p {
 		margin-top: 0.7rem;
 		letter-spacing: -0.02em;
-		hyphens: auto; /* corta palabras con guion para no dejar huecos */
+		hyphens: auto;
 	}
 
 	.datos {
-		margin: 1rem 0 0 calc(var(--lado) - 29vw); /* todo el ancho, para que cada una quepa en una línea */
+		margin: 3.2rem 0 0 calc(var(--lado) - 29vw);
 	}
 
 	.intro .datos p {
@@ -577,7 +564,6 @@ figcaption {
 		padding-bottom: 3rem;
 	}
 
-	/* Espacios */
 	#work {
 		overflow-x: clip;
 	}
@@ -598,7 +584,6 @@ figcaption {
 		margin: 3.5rem 0;
 	}
 
-	/* Galerías */
 	.galeria {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -655,7 +640,6 @@ figcaption {
 		width: auto;
 	}
 
-	/* Swatches */
 	.swatches {
 		display: block;
 	}
@@ -697,7 +681,6 @@ figcaption {
 		transform: scale(1.12);
 	}
 
-	/* Figurines y sketches */
 	article:has(.figurines) {
 		display: flex;
 		flex-direction: column-reverse;
@@ -725,6 +708,6 @@ figcaption {
 	.figurines .moodboard {
 		align-self: center;
 		width: 87%;
-		margin: 2rem 0 0; /* el mismo espacio que en Swatches */
+		margin: 2rem 0 0;
 	}
 }
