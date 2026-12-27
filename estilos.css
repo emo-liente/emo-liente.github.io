@@ -8,7 +8,7 @@
 
 	--menu: 2.125rem;
 	--nombre: 5rem;
-	--descripcion: 1.25rem;
+	--descripcion: 16px;
 	--titulo: 3.5625rem;
 	--subtitulo: 1.25rem;
 	--figcaption: 0.9375rem;
@@ -491,12 +491,11 @@ figcaption {
 	:root {
 		--menu: 1.25rem;
 		--nombre: 3rem;
-		--descripcion: 1.0625rem;
 		--titulo: 2.125rem;
 	}
 
 	.intro {
-		width: 32.83125rem;
+		width: 38.625rem;
 	}
 }
 
@@ -511,7 +510,7 @@ figcaption {
 		--lado: 1.25rem;
 		--menu: 22px;
 		--nombre: min(46px, 11vw);
-		--descripcion: 15px;
+		--descripcion: 14.5px;
 		--titulo: 32px;
 		--subtitulo: 15px;
 		--figcaption: 13px;
@@ -541,7 +540,7 @@ figcaption {
 
 	.intro {
 		width: auto;
-		margin-left: calc(29vw - var(--lado));
+		margin-left: calc(32vw - var(--lado));
 	}
 
 	.intro p {
@@ -551,12 +550,12 @@ figcaption {
 	}
 
 	.datos {
-		margin: 3.2rem 0 0 calc(var(--lado) - 29vw);
+		height: 2.2rem;
+		margin: 3.2rem 0 0 calc(var(--lado) - 32vw);
 	}
 
 	.intro .datos p {
-		column-gap: 0.7em;
-		font-size: min(var(--descripcion), 3.8vw);
+		column-gap: clamp(0.3em, 25vw - 84px, 0.7em);
 	}
 
 	#contact {
